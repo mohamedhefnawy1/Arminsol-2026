@@ -3,11 +3,12 @@ import Reveal from './Reveal'
 import Arrow from './Arrow'
 
 /** Alternating image / text block used for product categories (Products, Normet).
- *  The photo always gets the narrower column, so every photo is the same size. */
+ *  Photo and text share equal columns and every photo uses the same 3:2 frame (the
+ *  shape of the source photos), so photos are the same size and are not cropped tight. */
 export default function CategorySection({ cat, imageFirst, quoteLabel }) {
   const image = (
     <Reveal delay={0.05} className="catsplit__media">
-      <img src={cat.image} alt={cat.title} className="card" style={{ width: '100%', aspectRatio: '4 / 3', objectFit: 'cover' }} loading="lazy" />
+      <img src={cat.image} alt={cat.title} className="card" style={{ width: '100%', aspectRatio: '3 / 2', objectFit: 'cover' }} loading="lazy" />
     </Reveal>
   )
   const text = (
@@ -38,7 +39,7 @@ export default function CategorySection({ cat, imageFirst, quoteLabel }) {
   )
   return (
     <section className="svc-section cat-anchor" id={cat.id}>
-      <div className="container split catsplit" style={{ display: 'grid', gridTemplateColumns: imageFirst ? '0.85fr 1.15fr' : '1.15fr 0.85fr', gap: 56, alignItems: 'center' }}>
+      <div className="container split catsplit" style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 56, alignItems: 'center' }}>
         {imageFirst ? <>{image}{text}</> : <>{text}{image}</>}
       </div>
     </section>

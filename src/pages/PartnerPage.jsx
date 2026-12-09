@@ -33,11 +33,7 @@ export default function PartnerPage({ id }) {
           </Reveal>
           <Reveal delay={0.16}>
             <div style={{ marginTop: 56 }}>
-              <img
-                src={n.heroImage}
-                alt={n.heroAlt}
-                style={{ width: '100%', aspectRatio: '21 / 9', objectFit: 'cover', display: 'block', borderRadius: '8px 8px 0 0', background: 'var(--card)' }}
-              />
+              <img className="partner-hero__img" src={n.heroImage} alt={n.heroAlt} />
               <div className="strata"><span /><span /><span /><span /><span /><span /></div>
             </div>
           </Reveal>

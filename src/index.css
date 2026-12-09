@@ -925,8 +925,10 @@ main, footer { position: relative; z-index: 1; }
 @media (max-width: 900px) {
   .catsplit { grid-template-columns: 1fr !important; gap: 28px !important; }
   .catsplit__media { order: -1; }
-  .catsplit__media img { aspect-ratio: 16 / 9 !important; }
 }
+/* partner page hero photo: wide on desktop, closer to the photo's own 3:2 shape on phones */
+.partner-hero__img { width: 100%; aspect-ratio: 2 / 1; object-fit: cover; display: block; border-radius: 8px 8px 0 0; background: var(--card); }
+@media (max-width: 760px) { .partner-hero__img { aspect-ratio: 3 / 2; } }
 /* small phones: let grid cells and chips shrink instead of pushing past the viewport */
 .indgrid__item { min-width: 0; overflow-wrap: anywhere; }
 @media (max-width: 420px) {
