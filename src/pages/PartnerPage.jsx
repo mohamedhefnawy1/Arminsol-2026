@@ -6,7 +6,7 @@ import CheckBadge from '../components/CheckBadge'
 import CategorySection from '../components/CategorySection'
 import { useI18n } from '../i18n'
 
-/** Dedicated page for an official partner (Normet, Aramine, Technidrill).
+/** Dedicated page for an official partner (Normet, ARAMINE, ARAMAC, Technidrill).
  *  `id` is the partner's key in the i18n content. */
 export default function PartnerPage({ id }) {
   const { c } = useI18n()

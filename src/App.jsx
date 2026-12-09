@@ -65,6 +65,7 @@ export default function App() {
           <Route path="/products" element={<Page><Products /></Page>} />
           <Route path="/products/normet" element={<Page><PartnerPage id="normet" /></Page>} />
           <Route path="/products/aramine" element={<Page><PartnerPage id="aramine" /></Page>} />
+          <Route path="/products/aramac" element={<Page><PartnerPage id="aramac" /></Page>} />
           <Route path="/products/technidrill" element={<Page><PartnerPage id="technidrill" /></Page>} />
           <Route path="/about" element={<Page><About /></Page>} />
           <Route path="/services" element={<Page><Services /></Page>} />

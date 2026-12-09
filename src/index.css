@@ -934,8 +934,9 @@ main, footer { position: relative; z-index: 1; }
   .chip { white-space: normal; }
 }
 @media (max-width: 360px) { .svc-hero-title { font-size: 2.3rem; overflow-wrap: break-word; } }
-/* three official partners side by side; stacks on smaller screens */
-.partner-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+/* four official partners in a 2×2 grid; stacks on phones */
+.partner-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 24px; }
+@media (max-width: 760px) { .partner-grid { grid-template-columns: 1fr; } }
 
 /* sourcing CTA button alignment (Home) */
 .sourcing-cta { display: flex; justify-content: flex-end; }
@@ -1002,7 +1003,6 @@ form select {
 
 @media (max-width: 1280px) { .offergrid { grid-template-columns: repeat(2, 1fr); gap: 44px 32px; } }
 @media (max-width: 1100px) {
-  .partner-grid { grid-template-columns: 1fr; }
   .facts { grid-template-columns: repeat(2, 1fr); }
   .svcgrid { grid-template-columns: repeat(2, 1fr); }
   .whygrid { grid-template-columns: repeat(3, 1fr); border-top: 0; }
