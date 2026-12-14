@@ -6,7 +6,7 @@ import CheckBadge from '../components/CheckBadge'
 import CategorySection from '../components/CategorySection'
 import { useI18n } from '../i18n'
 
-/** Dedicated page for an official partner (Normet, Aramine, Technidrill).
+/** Dedicated page for an official partner (Normet, ARAMINE, ARAMAC, Technidrill).
  *  `id` is the partner's key in the i18n content. */
 export default function PartnerPage({ id }) {
   const { c } = useI18n()
@@ -33,11 +33,7 @@ export default function PartnerPage({ id }) {
           </Reveal>
           <Reveal delay={0.16}>
             <div style={{ marginTop: 56 }}>
-              <img
-                src={n.heroImage}
-                alt={n.heroAlt}
-                style={{ width: '100%', aspectRatio: '21 / 9', objectFit: 'cover', display: 'block', borderRadius: '8px 8px 0 0', background: 'var(--card)' }}
-              />
+              <img className="partner-hero__img" src={n.heroImage} alt={n.heroAlt} />
               <div className="strata"><span /><span /><span /><span /><span /><span /></div>
             </div>
           </Reveal>
