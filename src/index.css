@@ -15,7 +15,6 @@
   --pill: #1b1b1d;
   --pill-border: rgba(255, 255, 255, 0.14);
   --card: #0c0c0c;
-  --grid: rgba(255, 255, 255, 0.06);
   --nav-line: rgba(255, 255, 255, 0.22);
   /* silhouette keeps every logo visible regardless of its source colour; the dn1 filled mark is shown in real detail below */
   --logo-filter: grayscale(1) brightness(0) invert(1);
@@ -34,7 +33,6 @@
   --pill: #f0f0f0;
   --pill-border: rgba(0, 0, 0, 0.14);
   --card: #f4f4f4;
-  --grid: rgba(0, 0, 0, 0.06);
   --nav-line: rgba(0, 0, 0, 0.22);
   --logo-filter: grayscale(1) brightness(0);
   --accent: #a56d15;
@@ -54,7 +52,7 @@
   --maxw: 1680px;
   --ease: cubic-bezier(0.22, 1, 0.36, 1);
 
-  /* width of one background-grid column — buttons snap to multiples of this */
+  /* one eighth of the content width — buttons are sized in multiples of this */
   --col: calc((min(100vw, var(--maxw)) - 2 * var(--gutter)) / 8);
 
   --font-sans: 'Manrope', system-ui, -apple-system, sans-serif;
@@ -170,7 +168,7 @@ a.contact-link:hover { opacity: 0.65; }
   border: 1px solid var(--line-strong);
   border-radius: 6px;
   padding: 16px 24px;
-  width: calc(2 * var(--col));   /* spans 2 background-grid columns; edges land on grid lines */
+  width: calc(2 * var(--col));   /* two eighths of the content width */
   min-width: 220px;
   cursor: pointer;
   transition: color 0.35s var(--ease), border-color 0.35s var(--ease), background 0.35s var(--ease);
@@ -272,7 +270,7 @@ a.contact-link:hover { opacity: 0.65; }
 }
 .pcard:hover .pcard__media { transform: scale(1.03); filter: saturate(1.1); }
 
-/* ---- brands grid (logos only — no cell boxes; background grid shows through) ---- */
+/* ---- brands grid (logos only — no cell boxes) ---- */
 .brands {
   display: grid;
   grid-template-columns: repeat(5, 1fr);
@@ -422,35 +420,7 @@ a.contact-link:hover { opacity: 0.65; }
 
 .section { padding: 56px 0; }
 
-/* ---- vertical column grid lines (background layer) ----
-   Live site: 9 lines, 1px, an 8-column grid across the container,
-   faded vertically. Rendered as a fixed layer behind all content. */
-.gridlines {
-  position: fixed;
-  inset: 0;
-  z-index: 0;
-  pointer-events: none;
-  display: flex;
-  justify-content: center;
-}
-.gridlines__inner {
-  width: 100%;
-  max-width: var(--maxw);
-  height: 100%;
-  margin: 0 auto;
-  padding: 0 var(--gutter);
-  display: grid;
-  grid-template-columns: repeat(8, 1fr);
-  -webkit-mask-image: linear-gradient(transparent, #000 9%, #000 91%, transparent);
-  mask-image: linear-gradient(transparent, #000 9%, #000 91%, transparent);
-}
-/* 8 column-start lines + one on the last column's end = 9 evenly-spaced lines
-   that all sit inside the gutters (border-right on the wrapper landed a gutter
-   too far out, which threw off the right-most line). */
-.gridlines__inner > span { border-left: 1px solid var(--grid); }
-.gridlines__inner > span:last-child { border-right: 1px solid var(--grid); }
-
-/* keep page content above the grid layer */
+/* keep page content in its own stacking layer */
 main, footer { position: relative; z-index: 1; }
 
 /* ---- compatibility classes used by the other pages ---- */
@@ -491,7 +461,6 @@ main, footer { position: relative; z-index: 1; }
   .grid-3 { grid-template-columns: 1fr; }
   .split { grid-template-columns: 1fr !important; }
   .srow__thumb { display: none; }
-  .gridlines__inner { grid-template-columns: repeat(4, 1fr); }
   .btn { width: 100%; min-width: 0; }
   .hero-contact { display: none !important; }
 }

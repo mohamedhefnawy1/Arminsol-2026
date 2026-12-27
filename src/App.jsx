@@ -4,7 +4,6 @@ import { AnimatePresence, motion, useReducedMotion } from 'framer-motion'
 import Navbar from './components/Navbar'
 import Footer from './components/Footer'
 import WhatsApp from './components/WhatsApp'
-import GridLines from './components/GridLines'
 import Meta from './components/Meta'
 import Home from './pages/Home'
 import Products from './pages/Products'
@@ -57,7 +56,6 @@ export default function App() {
     <>
       <ScrollToTop />
       <Meta />
-      <GridLines />
       <Navbar />
       <AnimatePresence mode="wait">
         <Routes location={location} key={location.pathname}>
